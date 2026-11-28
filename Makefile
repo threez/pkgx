@@ -1,6 +1,19 @@
-.PHONY: all clean fmt fmtcheck lint fix docs spec version tag
+.PHONY: all clean fmt fmtcheck lint fix docs spec version tag build install uninstall
+
+PREFIX ?= /usr/local
+DESTDIR ?=
 
 all: clean fmt lint docs spec
+
+build:
+	shards build --release
+
+install: build
+	install -d $(DESTDIR)$(PREFIX)/bin
+	install -m 755 bin/pkgx $(DESTDIR)$(PREFIX)/bin/pkgx
+
+uninstall:
+	rm -f $(DESTDIR)$(PREFIX)/bin/pkgx
 
 fmt:
 	crystal tool format
@@ -9,16 +22,18 @@ fmtcheck:
 	crystal tool format --check
 
 spec:
-	crystal spec -v
+	crystal spec -D without_mt -v
 
-lib/ameba/bin/ameba:
+bin/ameba:
 	shards install
+	mkdir -p bin
+	crystal build lib/ameba/src/cli.cr -o bin/ameba
 
-lint: lib/ameba/bin/ameba
-	lib/ameba/bin/ameba
+lint: bin/ameba
+	bin/ameba
 
-fix: lib/ameba/bin/ameba
-	lib/ameba/bin/ameba --fix
+fix: bin/ameba
+	bin/ameba --fix
 
 docs:
 	crystal docs

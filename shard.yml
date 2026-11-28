@@ -1,5 +1,5 @@
 name: pkgx
-version: 0.1.0
+version: 0.1.1
 
 authors:
   - Vincent Landgraf <vincent@landgrafx.de>
@@ -17,7 +17,7 @@ dependencies:
 development_dependencies:
   ameba:
     github: crystal-ameba/ameba
-    version: ~> 1.6.0
+    version: ~> 1.7.0
 
 crystal: '>= 1.19.1'
 

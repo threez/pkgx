@@ -25,14 +25,14 @@ module Pkgx
         end
       end
       result
-    rescue ex : FreeBSD::Pkg::Error
+    rescue FreeBSD::Pkg::Error
       [] of FreeBSD::Pkg::Package
     end
 
     def load(name : String) : FreeBSD::Pkg::Package?
       flags = @mode.installed? ? [:categories, :licenses, :deps, :rdeps, :shlibs_required] : [:categories, :licenses, :deps, :shlibs_required]
       search(name, match: :exact, flags: flags).first?
-    rescue ex : FreeBSD::Pkg::Error
+    rescue FreeBSD::Pkg::Error
       nil
     end
 
