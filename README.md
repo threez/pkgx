@@ -25,6 +25,13 @@ shards build
 ./bin/pkgx
 ```
 
+To install system-wide on FreeBSD (defaults to `/usr/local/bin`; override
+with `PREFIX` or `DESTDIR`):
+
+```sh
+make install
+```
+
 ## Usage
 
 See [doc/usage.md](doc/usage.md) for the full keybinding reference.
